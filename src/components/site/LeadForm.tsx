@@ -21,13 +21,17 @@ export function LeadForm({
   submitLabel,
   confirmation,
   note,
+  submitEndpoint,
 }: {
   fields: Field[];
   submitLabel: string;
   confirmation: { title: string; body: string };
   note?: ReactNode;
+  submitEndpoint?: string;
 }) {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   if (sent) {
     return (
@@ -43,9 +47,30 @@ export function LeadForm({
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSent(true);
+        setSubmitError(null);
+        if (!submitEndpoint) {
+          setSent(true);
+          return;
+        }
+
+        setSubmitting(true);
+        try {
+          const response = await fetch(submitEndpoint, {
+            method: "POST",
+            body: new FormData(e.currentTarget),
+            headers: { Accept: "application/json" },
+          });
+          if (!response.ok) {
+            throw new Error("Form submission failed");
+          }
+          setSent(true);
+        } catch {
+          setSubmitError("Your message could not be sent. Please try again or contact us directly.");
+        } finally {
+          setSubmitting(false);
+        }
       }}
       className="border border-border bg-card p-6 shadow-editorial sm:p-10"
     >
@@ -92,10 +117,13 @@ export function LeadForm({
 
       <button
         type="submit"
+        disabled={submitting}
+        aria-busy={submitting}
         className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-primary px-8 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lift sm:w-auto"
       >
-        {submitLabel}
+        {submitting ? "Sending…" : submitLabel}
       </button>
+      {submitError ? <p role="alert" className="mt-4 text-sm text-destructive">{submitError}</p> : null}
       {note ? <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{note}</p> : null}
     </form>
   );

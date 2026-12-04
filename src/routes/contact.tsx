@@ -93,6 +93,7 @@ function Contact() {
           </div>
 
           <LeadForm
+            submitEndpoint="https://formspree.io/f/myejgpoa"
             submitLabel="Let's Talk About Your Book"
             confirmation={{
               title: "Message received.",
