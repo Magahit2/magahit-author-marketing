@@ -47,6 +47,13 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-parchment: var(--parchment);
+  --color-editorial-ivory: #F8F5EF;
+  --color-editorial-cream: #EEE8DC;
+  --color-editorial-charcoal: #292725;
+  --color-editorial-burgundy: #702D3B;
+  --color-editorial-gold: #B49A69;
+  --color-editorial-muted: #77716A;
+  --color-editorial-white: #FFFFFF;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

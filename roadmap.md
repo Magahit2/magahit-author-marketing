@@ -28,6 +28,12 @@
 - [x] Place the article link in the footer between Terms & Conditions and Disclaimer
 - [x] Add route-specific SEO metadata and verify the page and footer link
 
+## Done: BAC editorial article update
+- [x] Replace the article copy with the supplied “Beyond the Bestseller” article
+- [x] Apply the requested editorial palette, book photography, reading time, and contents navigation
+- [x] Add the three responsive reader-growth diagrams, related reading, and contact CTA
+- [x] Preserve the existing BAC footer link and verify the page on desktop and mobile
+
 ## Done: Free Package on Pricing
 - [x] Add Free Package (Complete Author Website, Professional Online Setup, 10 targeted Goodreads Listopia lists, five promotional quote/graphic designs)
 - [x] Point every package button to WhatsApp https://wa.me/12267087341
