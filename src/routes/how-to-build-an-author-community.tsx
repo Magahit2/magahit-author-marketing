@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Mail, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
-import { Container } from "@/components/site/primitives";
-import { Cta } from "@/components/site/primitives";
+import { Cta, Container } from "@/components/site/primitives";
 import heroDesk from "@/assets/hero-desk.jpg";
 import library from "@/assets/library.jpg";
 import manuscript from "@/assets/manuscript.jpg";
@@ -240,6 +239,14 @@ function ArticleBody() {
       continue;
     }
 
+    if (line === "---") {
+      output.push(
+        <hr key={`rule-${index}`} className="my-10 border-0 border-t border-editorial-gold/70" />,
+      );
+      index += 1;
+      continue;
+    }
+
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
       const level = heading[1]?.length ?? 1;
@@ -264,7 +271,7 @@ function ArticleBody() {
             )}
           </h2>,
         );
-        if (text.startsWith("4. Create a Professional Author Website")) {
+        if (text.startsWith("6. Attract the Right Readers")) {
           output.push(<ReaderAcquisitionFunnel key={`funnel-${id}`} />);
         }
         if (text.startsWith("11. The 20K–50K Loyal Reader Community Growth Roadmap")) {
