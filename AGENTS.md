@@ -11,3 +11,4 @@
 
 - Keep long-form supplied article copy in a dedicated Markdown content file and render it through the article page, so editorial wording stays separate from presentation.
 - Keep the BAC article's dedicated palette in semantic global tokens and scope its use to that route; import local photography through Vite so GitHub Pages receives bundled image paths.
+- When changing a public route, keep its previous path as a router redirect so existing links continue to work.

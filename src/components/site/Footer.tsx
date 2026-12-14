@@ -129,7 +129,7 @@ export function Footer() {
             <Link to="/terms" className="hover:text-ink-foreground">
               Terms &amp; Conditions
             </Link>
-            <Link to="/how-to-build-an-author-community" className="hover:text-ink-foreground">
+            <Link to="/Beyond-the-Bestseller" className="hover:text-ink-foreground">
               BAC
             </Link>
             <Link to="/disclaimer" className="hover:text-ink-foreground">

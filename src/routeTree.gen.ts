@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BeyondTheBestsellerRouteImport } from './routes/Beyond-the-Bestseller'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AmazonOptimizationRouteImport } from './routes/amazon-optimization'
 import { Route as AuthorBrandRouteImport } from './routes/author-brand'
@@ -37,6 +38,11 @@ import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeyondTheBestsellerRoute = BeyondTheBestsellerRouteImport.update({
+  id: '/Beyond-the-Bestseller',
+  path: '/Beyond-the-Bestseller',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -158,6 +164,7 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Beyond-the-Bestseller': typeof BeyondTheBestsellerRoute
   '/about': typeof AboutRoute
   '/amazon-optimization': typeof AmazonOptimizationRoute
   '/author-brand': typeof AuthorBrandRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Beyond-the-Bestseller': typeof BeyondTheBestsellerRoute
   '/about': typeof AboutRoute
   '/amazon-optimization': typeof AmazonOptimizationRoute
   '/author-brand': typeof AuthorBrandRoute
@@ -211,6 +219,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/Beyond-the-Bestseller': typeof BeyondTheBestsellerRoute
   '/about': typeof AboutRoute
   '/amazon-optimization': typeof AmazonOptimizationRoute
   '/author-brand': typeof AuthorBrandRoute
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Beyond-the-Bestseller'
     | '/about'
     | '/amazon-optimization'
     | '/author-brand'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Beyond-the-Bestseller'
     | '/about'
     | '/amazon-optimization'
     | '/author-brand'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/Beyond-the-Bestseller'
     | '/about'
     | '/amazon-optimization'
     | '/author-brand'
@@ -318,6 +330,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BeyondTheBestsellerRoute: typeof BeyondTheBestsellerRoute
   AboutRoute: typeof AboutRoute
   AmazonOptimizationRoute: typeof AmazonOptimizationRoute
   AuthorBrandRoute: typeof AuthorBrandRoute
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Beyond-the-Bestseller': {
+      id: '/Beyond-the-Bestseller'
+      path: '/Beyond-the-Bestseller'
+      fullPath: '/Beyond-the-Bestseller'
+      preLoaderRoute: typeof BeyondTheBestsellerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -518,6 +538,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BeyondTheBestsellerRoute: BeyondTheBestsellerRoute,
   AboutRoute: AboutRoute,
   AmazonOptimizationRoute: AmazonOptimizationRoute,
   AuthorBrandRoute: AuthorBrandRoute,

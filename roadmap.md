@@ -23,7 +23,7 @@
 - [x] SEO metadata + verified desktop/mobile rendering, no overflow
 
 ## Done: Author community article page
-- [x] Add the supplied article unchanged at `/how-to-build-an-author-community`
+- [x] Add the supplied article unchanged at `/Beyond-the-Bestseller`, retaining the old path as a redirect
 - [x] Render the reader-acquisition journey as a clear five-stage diagram
 - [x] Place the article link in the footer between Terms & Conditions and Disclaimer
 - [x] Add route-specific SEO metadata and verify the page and footer link
@@ -33,6 +33,7 @@
 - [x] Apply the requested editorial palette, book photography, reading time, and contents navigation
 - [x] Add the three responsive reader-growth diagrams, related reading, and contact CTA
 - [x] Preserve the existing BAC footer link and verify the page on desktop and mobile
+- [x] Set the public canonical address to `https://magahitauthormarketing.com/Beyond-the-Bestseller`
 
 ## Done: Free Package on Pricing
 - [x] Add Free Package (Complete Author Website, Professional Online Setup, 10 targeted Goodreads Listopia lists, five promotional quote/graphic designs)
